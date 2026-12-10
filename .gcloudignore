@@ -1,0 +1,12 @@
+.gcloudignore
+.git
+.gitignore
+.env
+.env.*
+deploy.js
+node_modules/
+dist/
+.vscode/
+.idea/
+.DS_Store
+.master-md/

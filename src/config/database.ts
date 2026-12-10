@@ -2,6 +2,13 @@ import { Sequelize } from 'sequelize';
 import { Client } from 'pg';
 import { env } from './env.js';
 
+const sslOptions = env.database.ssl
+  ? {
+      require: true,
+      rejectUnauthorized: env.database.sslRejectUnauthorized,
+    }
+  : undefined;
+
 /**
  * Ensures the target PostgreSQL database exists before initializing Sequelize.
  */
@@ -12,6 +19,7 @@ export async function ensureDatabaseExists(): Promise<void> {
     user: env.database.user,
     password: env.database.password,
     database: 'postgres',
+    ...(sslOptions ? { ssl: sslOptions } : {}),
   });
 
   try {
@@ -47,6 +55,7 @@ export const sequelize = new Sequelize(
     port: env.database.port,
     dialect: 'postgres',
     logging: env.database.logging ? (msg: string) => console.log(`[Sequelize] ${msg}`) : false,
+    ...(sslOptions ? { dialectOptions: { ssl: sslOptions } } : {}),
     pool: {
       max: 10,
       min: 0,

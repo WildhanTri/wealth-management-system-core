@@ -7,11 +7,13 @@ async function bootstrap() {
   console.log(' Initializing Crescent Wealth Management System Core Backend...');
 
   try {
-    // 1. Verify or create PostgreSQL database
-    await ensureDatabaseExists();
+    // 1. Verify or create PostgreSQL database (skipped by default in production for existing DBs)
+    if (!env.database.skipEnsure) {
+      await ensureDatabaseExists();
+    }
 
     // 2. Authenticate & synchronize Sequelize models
-    await syncDatabase(true);
+    await syncDatabase(env.database.syncAlter);
 
     // 3. Initialize Express application
     const app = createApp();

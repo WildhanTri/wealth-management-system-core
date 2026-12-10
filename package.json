@@ -7,7 +7,10 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "rimraf dist && tsc",
-    "start": "node dist/server.js"
+    "gcp-build": "npm run build",
+    "start": "node dist/server.js",
+    "deploy-dev": "npm run build && node deploy.js dev",
+    "deploy-prod": "npm run build && node deploy.js prod"
   },
   "keywords": [
     "wealth-management",
