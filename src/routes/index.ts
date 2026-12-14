@@ -12,6 +12,7 @@ import revenueStreamRoutes from './revenueStream.routes.js';
 import fixedCostRoutes from './fixedCost.routes.js';
 import financialTargetRoutes from './financialTarget.routes.js';
 import debtRoutes from './debt.routes.js';
+import watchlistRoutes from './watchlist.routes.js';
 import { authenticate } from '../middlewares/auth.js';
 
 const router = Router();
@@ -43,6 +44,9 @@ router.use('/revenue-streams', authenticate, revenueStreamRoutes);
 router.use('/fixed-costs', authenticate, fixedCostRoutes);
 router.use('/financial-targets', authenticate, financialTargetRoutes);
 router.use('/debts', authenticate, debtRoutes);
+
+// Stock Watchlist & Pluggable Market Data
+router.use('/watchlist', authenticate, watchlistRoutes);
 
 // API Logs & DB inspector
 router.use('/api-logs', apiLogRoutes);

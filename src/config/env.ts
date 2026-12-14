@@ -38,5 +38,19 @@ export const env = {
     secretKey: process.env.AES_SECRET_KEY || 'CrescentWealthSecureKey20261107_',
     iv: process.env.AES_IV || 'CrescentIv16Byte',
   },
+  marketData: {
+    provider: (process.env.MARKET_DATA_PROVIDER || 'google_sheets').trim().toLowerCase(),
+    cacheTtlSeconds: Math.max(
+      30,
+      parseInt(process.env.MARKET_DATA_CACHE_TTL_SECONDS || '600', 10) || 600
+    ),
+    googleSheets: {
+      credentialsPath: (
+        process.env.GOOGLE_SPREADHSHEET_CREDENTIALS ||
+        process.env.GOOGLE_SPREADSHEET_CREDENTIALS ||
+        ''
+      ).trim(),
+    },
+  },
 };
 

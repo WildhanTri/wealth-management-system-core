@@ -18,3 +18,5 @@ dist
 .env
 deploy.js
 app.yaml
+
+service_accounts

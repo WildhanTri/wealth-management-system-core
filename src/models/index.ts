@@ -13,6 +13,7 @@ import { FixedCost } from './FixedCost.js';
 import { FixedCostPayment } from './FixedCostPayment.js';
 import { FinancialTarget } from './FinancialTarget.js';
 import { Debt } from './Debt.js';
+import { WatchlistItem } from './WatchlistItem.js';
 
 // Entity Relationships
 User.hasOne(UserProfile, { foreignKey: 'user_id', as: 'profile' });
@@ -55,6 +56,10 @@ FinancialTarget.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 User.hasMany(Debt, { foreignKey: 'user_id', as: 'debts' });
 Debt.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 
+// Stock Watchlist Relationship
+User.hasMany(WatchlistItem, { foreignKey: 'user_id', as: 'watchlistItems' });
+WatchlistItem.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
+
 export {
   sequelize,
   ApiLog,
@@ -71,6 +76,7 @@ export {
   FixedCostPayment,
   FinancialTarget,
   Debt,
+  WatchlistItem,
 };
 
 /**
